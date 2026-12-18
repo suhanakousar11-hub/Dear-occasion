@@ -1713,3 +1713,21 @@ html, body {
 .seal::-moz-focus-inner {
   border: 0;
 }
+.seal {
+  background: transparent !important;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent !important;
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  user-select: none;
+}
+
+.seal:active,
+.seal:focus,
+.seal:focus-visible {
+  background: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
