@@ -1700,3 +1700,16 @@ html, body {
   outline: none !important;
   box-shadow: none !important;
 }
+.seal,
+.seal:focus,
+.seal:active,
+.seal:focus-visible {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-focus-ring-color: transparent !important;
+}
+.seal::-moz-focus-inner {
+  border: 0;
+}
