@@ -1,0 +1,287 @@
+/* Seal disappears first */
+#sealLayer,
+#seal {
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+#invitation.seal-fade #sealLayer,
+#invitation.seal-fade #seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.7);
+  pointer-events: none;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #17120d;
+}
+
+.invitation {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#openingScene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+#background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.5s ease;
+}
+
+#invitation.show-background #background {
+  opacity: 1;
+}
+
+/* DOORS */
+#doors {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+#doors.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.door {
+  width: 50%;
+  height: 100%;
+  background-image: url("https://i.postimg.cc/D0HN0YkH/1797365512139.png");
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+  transition: transform 1.8s ease-in-out;
+}
+
+.left-door {
+  background-position: left center;
+  transform-origin: left center;
+}
+
+.right-door {
+  background-position: right center;
+  transform-origin: right center;
+}
+
+#doors.open .left-door {
+  transform: translateX(-100%);
+}
+
+#doors.open .right-door {
+  transform: translateX(100%);
+}
+
+/* SEAL IMAGE */
+.seal-layer {
+  position: absolute;
+  z-index: 6;
+  width: 23%;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+  pointer-events: none;
+  transition: transform 1s ease, opacity 1s ease;
+}
+
+.seal {
+  position: absolute;
+  z-index: 40;
+  left: 50%;
+  top: 48%;
+  width: 23%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* GOLDEN LIGHT */
+.gold-light {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  top: 48%;
+  width: 90%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    #fff2bd 12%,
+    #ffd15c 30%,
+    #ffbf3355 55%,
+    transparent 72%
+  );
+}
+
+.gold-light::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    #ffe7a0aa 0deg 2deg,
+    transparent 3deg 20deg
+  );
+  mask-image: radial-gradient(circle, black, transparent 70%);
+}
+
+.invitation.active .gold-light {
+  animation: goldenGlow 1.5s ease-out forwards;
+}
+
+@keyframes goldenGlow {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.1);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.7);
+  }
+}
+
+/* SPARKLES */
+#sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sparkle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 10px 4px #ffcf59,
+    0 0 25px 8px #ffe7a0;
+  pointer-events: none;
+  animation: sparkleMove 1.3s ease-out forwards;
+}
+
+@keyframes sparkleMove {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(0);
+  }
+}
+
+/* BOW AND FLOWERS */
+.bow-layer,
+.flowers-layer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: contain;
+  pointer-events: none;
+  transition: transform 1.5s ease, opacity 1.5s ease;
+}
+
+.bow-layer {
+  z-index: 5;
+}
+
+.flowers-layer {
+  z-index: 4;
+}
+
+.invitation.bow-open .bow-layer {
+  transform: translateY(35%) scaleY(.8);
+  opacity: 0;
+}
+
+.invitation.flowers-fall .flowers-layer {
+  transform: translateY(100%) rotate(12deg);
+  opacity: 0;
+}
+
+/* SEAL RELEASE */
+.invitation.released .seal-layer {
+  transform: translate(40%, -180%) rotate(35deg) scale(.65);
+  opacity: 0;
+}
+
+.invitation.released .seal {
+  animation: sealRelease 1s ease-in forwards;
+}
+
+@keyframes sealRelease {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  40% {
+    transform: translate(-50%, -65%) scale(1.15) rotate(-8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(40%, -180%) scale(.65) rotate(35deg);
+    opacity: 0;
+  }
+}
