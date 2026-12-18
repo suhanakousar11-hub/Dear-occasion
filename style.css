@@ -1731,3 +1731,22 @@ html, body {
   outline: none !important;
   box-shadow: none !important;
 }
+#seal {
+  background: none !important;
+  -webkit-tap-highlight-color: rgba(0,0,0,0) !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  outline: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  touch-action: manipulation;
+}
+
+#seal:active,
+#seal:focus,
+#seal:focus-visible {
+  background: none !important;
+  outline: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
